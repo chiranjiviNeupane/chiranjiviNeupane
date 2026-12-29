@@ -1,0 +1,70 @@
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 5;
+  padding: 18px var(--gutter);
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.3s ease;
+}
+
+.header::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 110px;
+  background: linear-gradient(rgb(3 26 36 / 0.85), rgb(3 26 36 / 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.header[data-submerged]::before {
+  opacity: 1;
+}
+
+.header[data-submerged] {
+  color: var(--foam);
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+}
+
+.links a {
+  display: block;
+  padding-block: 8px;
+}
+
+.links a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* On phones the text runs full width, so the menu stays at the top of the page. */
+@media (max-width: 899px) {
+  .header {
+    position: absolute;
+    left: 0;
+    color: var(--ink);
+    padding-block: 12px;
+  }
+
+  .header[data-submerged] {
+    color: var(--ink);
+  }
+
+  .header::before {
+    display: none;
+  }
+
+  .links {
+    justify-content: space-between;
+    gap: 8px;
+    font-size: clamp(0.8rem, 4vw, 1rem);
+  }
+}

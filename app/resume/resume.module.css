@@ -1,0 +1,168 @@
+/* A paper document: light on every device, so the screen matches the print. */
+.page {
+  --text: var(--ink);
+  --accent: #0b5f73;
+
+  min-height: 100vh;
+  padding: 24px 16px 64px;
+  background: var(--ground);
+  color: var(--text);
+  color-scheme: light;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 820px;
+  margin: 0 auto 20px;
+  font-size: 0.95rem;
+}
+
+.toolbar a {
+  padding-block: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.print {
+  min-height: 44px;
+  padding: 0 20px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--text);
+}
+
+.print:hover {
+  background: var(--accent);
+}
+
+.sheet {
+  max-width: 820px;
+  margin-inline: auto;
+  padding: clamp(24px, 6vw, 64px);
+  background: #fff;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.header h1 {
+  font-size: 2.1rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.title {
+  margin-top: 6px;
+  font-size: 1.05rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 10px;
+  font-size: 0.88rem;
+}
+
+.links a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+.sheet h2 {
+  margin: 26px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #b9bec6;
+  font-size: 1.05rem;
+  font-weight: 600;
+  break-after: avoid;
+}
+
+.sheet section > p + p {
+  margin-top: 8px;
+}
+
+.job + .job {
+  margin-top: 18px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 20px;
+  break-inside: avoid;
+  break-after: avoid;
+}
+
+.row h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dates,
+.sub {
+  color: #4d545d;
+  font-size: 0.88rem;
+}
+
+.sub {
+  break-after: avoid;
+}
+
+.points {
+  margin-top: 6px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.points li {
+  margin-top: 3px;
+  break-inside: avoid;
+}
+
+.skills div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 2px;
+}
+
+.skills dt {
+  font-weight: 600;
+}
+
+@media (max-width: 639px) {
+  .skills div {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 5px;
+  }
+}
+
+@media print {
+  .page {
+    min-height: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .sheet {
+    max-width: none;
+    padding: 0;
+    font-size: 9.6pt;
+    line-height: 1.4;
+  }
+
+  .sheet h2 {
+    margin-top: 16px;
+  }
+}

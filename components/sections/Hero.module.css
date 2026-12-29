@@ -1,0 +1,91 @@
+/* The CSS sky and sea are what loads first, and the fallback without WebGL. */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  background: linear-gradient(
+    #7fb6bf,
+    #b7d9d4 calc(var(--surface) * 0.45),
+    #fbc994 var(--surface),
+    #0e6e7a var(--surface),
+    var(--deep) 100%
+  );
+}
+
+.name,
+.under {
+  z-index: 1;
+}
+
+.name {
+  position: absolute;
+  left: calc(var(--gutter) - 0.04em);
+  bottom: calc(100% - var(--surface) + 26px);
+  font-size: clamp(3.1rem, min(10.2vw, 17svh), 11rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.under {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--surface) + clamp(24px, 5svh, 48px));
+  width: min(31rem, 100% - var(--gutter) * 2);
+}
+
+.line {
+  font-size: clamp(1.6rem, 2.9vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.intro {
+  margin-top: 16px;
+  color: var(--mist);
+}
+
+.open {
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 639px) {
+  .under {
+    width: 14.5rem;
+  }
+
+  /* Keeps the text clear of the tower behind it. */
+  .under::before {
+    content: '';
+    position: absolute;
+    inset: -12px -56px -24px calc(var(--gutter) * -1);
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(8 84 97 / 0.92) 62%, rgb(8 84 97 / 0));
+    mask-image: linear-gradient(transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  }
+
+  .intro {
+    font-size: 1rem;
+  }
+}
+
+@media print {
+  .hero {
+    height: auto;
+    min-height: 0;
+    background: none;
+  }
+
+  .name,
+  .under {
+    position: static;
+    width: auto;
+  }
+
+  .name {
+    font-size: 3rem;
+  }
+}

@@ -1,0 +1,204 @@
+/* Everything below the surface: one reading column, with the scene beside it. */
+.depths {
+  position: relative;
+  padding: 0 var(--gutter) 12svh;
+}
+
+/* Darker water behind the reading column, fading in below the surface. */
+.depths::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, rgb(3 26 36 / 0.86) 26%, rgb(3 26 36 / 0) 58%);
+  mask-image: linear-gradient(transparent, #000 70svh);
+  pointer-events: none;
+}
+
+.depths > * {
+  position: relative;
+}
+
+.station {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(42rem, 48vw);
+  min-height: 92svh;
+}
+
+.long {
+  width: min(38rem, 45vw);
+  padding-block: 16svh;
+}
+
+.big {
+  font-size: clamp(2.3rem, 4.3vw, 4.5rem);
+}
+
+.title {
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+}
+
+.lead {
+  max-width: 34rem;
+  margin-top: 22px;
+  font-size: 1.2rem;
+  color: var(--foam);
+}
+
+.text {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+  color: var(--mist);
+}
+
+.text strong {
+  color: var(--foam);
+}
+
+.where {
+  margin-top: 22px;
+  color: var(--lamp);
+}
+
+.role {
+  padding-block: 12svh;
+}
+
+.role h3 {
+  margin-top: 6px;
+  font-size: clamp(1.8rem, 2.8vw, 2.75rem);
+}
+
+.dates {
+  font-weight: 500;
+  color: var(--lamp);
+  font-variant-numeric: tabular-nums;
+}
+
+.facts {
+  margin-top: 12px;
+  color: var(--mist);
+}
+
+.highlights {
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+  color: var(--mist);
+}
+
+.highlights strong {
+  color: var(--foam);
+}
+
+.rows {
+  margin-top: 26px;
+}
+
+.rows div {
+  padding-block: 13px;
+  border-top: 1px solid rgb(185 217 218 / 0.22);
+}
+
+.rows dt {
+  font-weight: 600;
+}
+
+.rows dd {
+  color: var(--mist);
+}
+
+.contact {
+  justify-content: center;
+  min-height: 100svh;
+}
+
+.email {
+  display: inline-block;
+  margin-top: 36px;
+  padding: 16px 24px;
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--lamp);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  background: #ffe0b0;
+}
+
+.copied {
+  min-height: 1.6em;
+  margin-top: 10px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 8px;
+}
+
+.links a {
+  display: block;
+  padding-block: 8px;
+}
+
+/* Phones: text sits on its own pane of dark water, and the gaps show the scene. */
+@media (max-width: 899px) {
+  .station,
+  .long {
+    width: auto;
+    min-height: 0;
+    margin: 0 calc(var(--gutter) * -1) 58svh;
+    padding: 36px var(--gutter);
+    background: rgb(3 28 38 / 0.92);
+  }
+
+  .depths::before {
+    display: none;
+  }
+
+  .station:first-child {
+    margin-top: 30svh;
+  }
+
+  .role {
+    padding-block: 32px;
+  }
+
+  .contact {
+    margin-bottom: 0;
+  }
+
+  .depths {
+    padding-bottom: 34svh;
+  }
+}
+
+@media print {
+  .depths::before {
+    display: none;
+  }
+
+  .depths,
+  .station,
+  .long,
+  .role {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 14px 0;
+    background: none;
+  }
+
+  .rows div,
+  .highlights li {
+    break-inside: avoid;
+  }
+}
